@@ -1,0 +1,183 @@
+/* ===== operaciones.css ===== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top left, #0a0f1f, #050912 70%);
+  margin: 0;
+  padding: 40px 10px;
+  color: #e0e6ff;
+  text-align: center;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Fondo dinámico */
+body::before, body::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(200px);
+  opacity: 0.3;
+  animation: glow 12s infinite alternate;
+}
+body::before {
+  width: 550px; height: 550px;
+  background: #1a57ff;
+  top: -100px; left: -120px;
+}
+body::after {
+  width: 600px; height: 600px;
+  background: #8b4dff;
+  bottom: -150px; right: -150px;
+}
+
+@keyframes glow {
+  0% { transform: translateY(0); opacity: 0.25; }
+  100% { transform: translateY(50px); opacity: 0.5; }
+}
+
+h2 {
+  color: #ffffff;
+  font-weight: 600;
+  margin-bottom: 25px;
+  text-shadow: 0 0 15px rgba(26, 87, 255, 0.5);
+  letter-spacing: 0.5px;
+  z-index: 1;
+  position: relative;
+}
+
+form {
+  background: rgba(20, 30, 60, 0.85);
+  display: inline-block;
+  padding: 35px 45px;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(11, 87, 208, 0.3);
+  text-align: left;
+  min-width: 340px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  z-index: 1;
+  position: relative;
+}
+
+form:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 35px rgba(139, 77, 255, 0.4);
+}
+
+label {
+  font-weight: 500;
+  display: block;
+  margin-bottom: 6px;
+  color: #cfd6ff;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="date"] {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #3a3f66;
+  background: #111428;
+  color: #e8ebff;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 0.95em;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus {
+  border-color: #1a57ff;
+  box-shadow: 0 0 6px rgba(26, 87, 255, 0.5);
+  outline: none;
+}
+
+input[type="submit"],
+button {
+  background: linear-gradient(135deg, #1a57ff, #8b4dff);
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+input[type="submit"]:hover,
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(139, 77, 255, 0.5);
+}
+
+/* Tablas */
+table {
+  margin: 40px auto;
+  border-collapse: collapse;
+  width: 95%;
+  max-width: 900px;
+  background: rgba(20, 30, 60, 0.85);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 25px rgba(26, 87, 255, 0.2);
+  z-index: 1;
+  position: relative;
+}
+
+th, td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px;
+  text-align: center;
+  color: #e8ebff;
+}
+
+th {
+  background: linear-gradient(135deg, #1a57ff, #8b4dff);
+  color: #fff;
+  font-weight: 500;
+}
+
+tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+tr:hover {
+  background: rgba(26, 87, 255, 0.15);
+  transition: 0.2s ease;
+}
+
+/* Responsivo */
+@media (max-width: 600px) {
+  form { width: 90%; padding: 25px; }
+  table { font-size: 0.9em; }
+}
+/* --- Estilos para Botones de Acción (Reutilizable y Centrado) --- */
+
+.boton {
+  /* Propiedades visuales */
+  background: linear-gradient(135deg, #1a57ff, #8b4dff);
+  color: white;
+  text-decoration: none;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  box-shadow: 0 0 15px rgba(26, 87, 255, 0.4); 
+  
+  /* --- CAMBIOS CLAVE PARA CENTRARLO --- */
+  display: block;        /* Lo convierte en elemento de bloque */
+  width: fit-content;    /* Ajusta el ancho solo al contenido del texto */
+  margin: 30px auto 20px auto; /* Centra horizontalmente (auto) y añade margen vertical */
+}
+
+/* Efectos hover */
+.boton:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(139, 77, 255, 0.5);
+}
+
+

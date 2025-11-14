@@ -1,0 +1,118 @@
+/* ===== menu_general.css ===== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at 30% 20%, #10152a, #050912 70%);
+  color: #e6ebff;
+  margin: 0;
+  text-align: center;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Fondo dinámico */
+body::before, body::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(180px);
+  opacity: 0.3;
+  animation: pulse 12s infinite alternate;
+}
+body::before {
+  width: 500px; height: 500px;
+  background: #8b4dff;
+  top: -100px; left: -150px;
+}
+body::after {
+  width: 600px; height: 600px;
+  background: #1a57ff;
+  bottom: -180px; right: -150px;
+}
+
+@keyframes pulse {
+  0% { transform: translateY(0); opacity: 0.3; }
+  100% { transform: translateY(40px); opacity: 0.5; }
+}
+
+h1 {
+  background: rgba(20, 30, 60, 0.9);
+  color: #ffffff;
+  width: 100%;
+  padding: 25px 0;
+  margin: 0;
+  font-size: 2em;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 20px rgba(26, 87, 255, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Centrado y sin viñetas */
+nav {
+  margin-top: 80px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+nav ul {
+  list-style: none; /* Elimina los puntos */
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+nav li {
+  display: flex;
+  justify-content: center;
+}
+
+nav a {
+  text-decoration: none;
+  background: linear-gradient(135deg, #1a57ff, #8b4dff);
+  color: white;
+  padding: 12px 30px;
+  border-radius: 35px;
+  min-width: 260px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 16px rgba(157, 168, 198, 0.3);
+  font-weight: 500;
+  display: inline-block;
+  text-align: center;
+}
+
+nav a:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 25px rgba(139, 77, 255, 0.5);
+}
+
+a[href="../index.html"] {
+  background: linear-gradient(135deg, #555, #333);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.2);
+}
+
+a[href="../index.html"]:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #666, #444);
+}
+
+footer {
+  margin-top: auto;
+  padding: 25px;
+  font-size: 0.85em;
+  color: #8f9bbf;
+}
+
+/* Responsivo */
+@media (max-width: 600px) {
+  h1 { font-size: 1.6em; }
+  nav a { min-width: 80%; font-size: 0.95em; }
+}
